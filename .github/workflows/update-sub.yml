@@ -20,17 +20,56 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Install dependencies
+        run: |
+          pip install pyyaml
+
       - name: Generate JP subscription
         run: |
           python3 scripts/build_clash.py --country JP --out vpngate-jp.yaml
+
+      - name: Generate JP TCP airport-merge subscription
+        run: |
+          python3 scripts/build_clash.py --country JP --tcp-only --out vpngate-jp-tcp.yaml
+          python3 - << 'EOF'
+          import yaml
+
+          with open("templates/airport-merge.yaml", "r", encoding="utf-8") as f:
+              tpl = yaml.safe_load(f)
+
+          with open("vpngate-jp-tcp.yaml", "r", encoding="utf-8") as f:
+              jp = yaml.safe_load(f)
+
+          jp_proxies = jp.get("proxies") or []
+          for p in jp_proxies:
+              p["dialer-proxy"] = "前置"
+
+          tpl["proxies"] = jp_proxies
+          jp_names = [p["name"] for p in jp_proxies if "name" in p]
+
+          for group in tpl.get("proxy-groups", []):
+              if group.get("name") == "家宽出口":
+                  group["proxies"] = jp_names
+
+          if "proxy-providers" in tpl and "airport" in tpl["proxy-providers"]:
+              tpl["proxy-providers"]["airport"]["url"] = "在这里填入你的机场Clash订阅链接"
+
+          with open("vpngate-jp-airport-merge.yaml", "w", encoding="utf-8") as f:
+              yaml.safe_dump(tpl, f, allow_unicode=True, sort_keys=False)
+
+          with open("vpngate-jp-airport-merge.yaml", "r", encoding="utf-8") as f:
+              yaml.safe_load(f)
+
+          print(f"Generated vpngate-jp-airport-merge.yaml with {len(jp_proxies)} JP TCP proxies.")
+          EOF
 
       - name: Commit and push updated subscription
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add vpngate-jp.yaml
+          git add vpngate-jp.yaml vpngate-jp-airport-merge.yaml
           if ! git diff --cached --quiet; then
-            git commit -m "chore: update vpngate-jp.yaml"
+            git commit -m "chore: update vpngate-jp subscriptions"
             git push
           else
             echo "No changes to commit."
