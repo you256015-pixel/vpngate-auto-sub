@@ -52,7 +52,7 @@ jobs:
                   group["proxies"] = jp_names
 
           if "proxy-providers" in tpl and "airport" in tpl["proxy-providers"]:
-              tpl["proxy-providers"]["airport"]["url"] = "在这里填入你的机场Clash订阅链接"
+              tpl["proxy-providers"]["airport"]["url"] = "https://gh-proxy.com/raw.githubusercontent.com/yy1588133/proxy-pool/main/clash.yaml"
 
           with open("vpngate-jp-airport-merge.yaml", "w", encoding="utf-8") as f:
               yaml.safe_dump(tpl, f, allow_unicode=True, sort_keys=False)
