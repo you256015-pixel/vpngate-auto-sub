@@ -25,10 +25,10 @@ proxy-providers:
       expected-status: 200
       interval: 180
 proxies:
-- name: JP-01-vpn898436612-d1df
+- name: JP-01-vpn480-2e7b
   type: openvpn
-  server: 126.124.246.43
-  port: 1507
+  server: 220.100.116.143
+  port: 5555
   proto: tcp
   udp: false
   username: vpn
@@ -193,9 +193,9 @@ proxies:
 
     '
   dialer-proxy: 前置
-- name: JP-02-pubvpn-219-2d59
+- name: JP-02-pubvpn-46-7ac1
   type: openvpn
-  server: 219.100.37.206
+  server: 219.100.37.10
   port: 443
   proto: tcp
   udp: false
@@ -361,9 +361,9 @@ proxies:
 
     '
   dialer-proxy: 前置
-- name: JP-03-pubvpn-45-da11
+- name: JP-03-pubvpn-255-83d2
   type: openvpn
-  server: 219.100.37.9
+  server: 219.100.37.224
   port: 443
   proto: tcp
   udp: false
@@ -529,9 +529,9 @@ proxies:
 
     '
   dialer-proxy: 前置
-- name: JP-04-pubvpn-75-400c
+- name: JP-04-pubvpn-192-5f4b
   type: openvpn
-  server: 219.100.37.24
+  server: 219.100.37.209
   port: 443
   proto: tcp
   udp: false
@@ -697,9 +697,9 @@ proxies:
 
     '
   dialer-proxy: 前置
-- name: JP-05-pubvpn-41-c8fa
+- name: JP-05-pubvpn-114-fdd5
   type: openvpn
-  server: 219.100.37.5
+  server: 219.100.37.60
   port: 443
   proto: tcp
   udp: false
@@ -865,9 +865,9 @@ proxies:
 
     '
   dialer-proxy: 前置
-- name: JP-06-pubvpn-74-f900
+- name: JP-06-pubvpn-95-8971
   type: openvpn
-  server: 219.100.37.26
+  server: 219.100.37.97
   port: 443
   proto: tcp
   udp: false
@@ -1033,10 +1033,10 @@ proxies:
 
     '
   dialer-proxy: 前置
-- name: JP-07-vpn240954549-7f86
+- name: JP-07-pubvpn-237-ea6e
   type: openvpn
-  server: 221.34.8.163
-  port: 1273
+  server: 219.100.37.203
+  port: 443
   proto: tcp
   udp: false
   username: vpn
@@ -1201,10 +1201,10 @@ proxies:
 
     '
   dialer-proxy: 前置
-- name: JP-08-vpn953960224-48fa
+- name: JP-08-vpn814781923-79ca
   type: openvpn
-  server: 106.173.94.75
-  port: 1223
+  server: 124.140.37.179
+  port: 1957
   proto: tcp
   udp: false
   username: vpn
@@ -1387,14 +1387,14 @@ proxy-groups:
   tolerance: 80
   lazy: false
   proxies:
-  - JP-01-vpn898436612-d1df
-  - JP-02-pubvpn-219-2d59
-  - JP-03-pubvpn-45-da11
-  - JP-04-pubvpn-75-400c
-  - JP-05-pubvpn-41-c8fa
-  - JP-06-pubvpn-74-f900
-  - JP-07-vpn240954549-7f86
-  - JP-08-vpn953960224-48fa
+  - JP-01-vpn480-2e7b
+  - JP-02-pubvpn-46-7ac1
+  - JP-03-pubvpn-255-83d2
+  - JP-04-pubvpn-192-5f4b
+  - JP-05-pubvpn-114-fdd5
+  - JP-06-pubvpn-95-8971
+  - JP-07-pubvpn-237-ea6e
+  - JP-08-vpn814781923-79ca
 - name: 总出口
   type: fallback
   url: https://1.1.1.1/cdn-cgi/trace
